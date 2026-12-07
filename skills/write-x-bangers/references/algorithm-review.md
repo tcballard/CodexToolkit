@@ -1,12 +1,41 @@
-# Algorithm source review: 14 November 2026
+# Algorithm source reviews
 
-## Scope and method
+## 7 December 2026
+
+Reviewed the four public revisions between 25 November (`52d4598`) and 5 December (`e19d150`), covering 282 changed paths, 14,634 additions and 779 deletions. The maintained November reference was newer than the installed copy. Use the [current ranking reference](x-ranking.md) for both. [Official comparison](https://github.com/xai-org/x-algorithm/compare/52d45989090e63992ba04e4f6cfccd73bf8cc05c...e19d150d054046b0df526ebd21ac50d818167626)
+
+### Published changes
+
+| Signal | Previous service default | 5 December service default |
+|---|---:|---:|
+| Like | 0.5 | 0.708 |
+| General share | 2.0 | 2.118 |
+| Post click | 0.3 | 0.274 |
+| Video open | 0.07 | 0 |
+| Continuous dwell | 0.004 | 0.0075 |
+| Click dwell | 0.4 | 0.385 |
+| Video continuation after open | 0 | 0.005 |
+| Profile visit time after click | 0 | 0.01 |
+| Post unexplored | 0.02 | 0.015 |
+| Not interested | -47.52 | -55.72 |
+
+The 2 December publication already showed the local “not interested” change from -53.07 to -55.72 and enabled sending engagement-ineligibility labels. The 5 December publication added the service sync stamp and revised its defaults. The source history dates public visibility. It does not date rollout to an individual account. The copied-link coefficient was already 20 in both scorers at the November baseline. [2 December Home defaults](https://github.com/xai-org/x-algorithm/blob/134239ebb5283c0bc824e76800ceb1e2a0a092ec/home-mixer/params/param.rs) · [Previous service defaults](https://github.com/xai-org/x-algorithm/blob/52d45989090e63992ba04e4f6cfccd73bf8cc05c/vm-ranker/params.rs) · [5 December service defaults](https://github.com/xai-org/x-algorithm/blob/e19d150d054046b0df526ebd21ac50d818167626/vm-ranker/params.rs)
+
+### Coverage and limits
+
+- Traced each changed coefficient from defaults through the shared arithmetic and local/service consumers. Checked fresh scoring, weighted-cache reuse, conditional durations, engagement label exclusions, debiasing, and fallback. [Shared arithmetic](https://github.com/xai-org/x-algorithm/blob/e19d150d054046b0df526ebd21ac50d818167626/xai-value-model/scoring.rs) · [Service](https://github.com/xai-org/x-algorithm/blob/e19d150d054046b0df526ebd21ac50d818167626/vm-ranker/scoring/value_model.rs) · [Local fallback](https://github.com/xai-org/x-algorithm/blob/e19d150d054046b0df526ebd21ac50d818167626/home-mixer/scorers/value_model.rs)
+- Checked cold-start language eligibility, selection and optional candidate demotion, deduplication and carousel scoring. The public defaults keep negativity demotion, content deduplication and the carousel off. [Cold start](https://github.com/xai-org/x-algorithm/blob/e19d150d054046b0df526ebd21ac50d818167626/home-mixer/scorers/author_cold_start.rs) · [Service scoring order](https://github.com/xai-org/x-algorithm/blob/e19d150d054046b0df526ebd21ac50d818167626/vm-ranker/scoring/mod.rs) · [Carousel](https://github.com/xai-org/x-algorithm/blob/e19d150d054046b0df526ebd21ac50d818167626/home-mixer/util/video_carousel.rs)
+- Checked the reply-retrieval training configuration, score transport, shared invited-reply logic and diagnostic changes. Training loss weights, moderation decisions and trace displays have different purposes from feed scoring. The remaining model, storage, safety and serving changes were classified by path. The review used static source and had no live checkpoints, experiment assignments or account analytics. [Reply training](https://github.com/xai-org/x-algorithm/blob/e19d150d054046b0df526ebd21ac50d818167626/phoenix/xrex/configs/xrecsys_reply_two_tower_v2.py) · [Score transport](https://github.com/xai-org/x-algorithm/blob/e19d150d054046b0df526ebd21ac50d818167626/home-mixer/scorers/phoenix_scorer.rs) · [Invited replies](https://github.com/xai-org/x-algorithm/blob/e19d150d054046b0df526ebd21ac50d818167626/abuse-enforcement-service/invited-core/src/lib.rs) · [Timeline trace](https://github.com/xai-org/x-algorithm/blob/e19d150d054046b0df526ebd21ac50d818167626/under-the-hood/jetfuel/routes/timeline_trace.tsx)
+
+## Archived review of 14 November 2026
+
+### Scope and method
 
 Official head: `590f3926e5bc33c50d9ece13953623e1e75ee595`, published 13 November 2026 at 21:42:04 UTC. Both installed and maintained copies matched the 6 November baseline `2e2295b0df598eee5aa05f9c9b458f4490c7fcbe` before editing. The complete comparison has five commits and 287 changed paths, with 24,121 additions and 13,520 deletions.
 
 Inventory every changed path, then inspect guidance-relevant behavior, parameter consumers and defaults. This review covers all guidance categories but does not assert line-by-line review of every infrastructure change, complete behavioral equivalence of refactors, production deployment or causal effects on reach. No account analytics, live checkpoints, experiments or reach trials were available. The author's reported decline motivates the diagnostic workflow; it does not establish a cause.
 
-## Coverage ledger
+### Coverage ledger
 
 | Area | Changed paths | Treatment and limits |
 |---|---:|---|
@@ -22,7 +51,7 @@ Inventory every changed path, then inspect guidance-relevant behavior, parameter
 | Grox | 14 | Inspect multi-media safety chunking and configuration changes; no image-count or AI-assisted-writing penalty inferred. |
 | SimClusters | 1 | Retrieval-job infrastructure; no keyword recipe inferred. |
 
-## Material changes
+### Material changes
 
 | Change | Interpretation |
 |---|---|
@@ -36,7 +65,7 @@ Inventory every changed path, then inspect guidance-relevant behavior, parameter
 | `DoNotAmplify` / `MaliciousUrl` audiences become non-followers; notification spam rule changes | Eligibility rules must be read with their surfaces and labels. No blanket link penalty inferred. |
 | Multi-media safety processing and label deduplication | Safety/action infrastructure; no universal carousel suppression inferred. |
 
-## Rechecked boundaries
+### Rechecked boundaries
 
 Shared value-model scoring and weights files, local value-model mapping, service value-model resolution, author cold-start scorer and retrieval two-tower configuration have no changes against this baseline. Home's copied-link default still maps into local scoring; VM Ranker still resolves its own default and retains `compute_value_model=true` request wiring. Cached/fallback distinctions continue to matter.
 
@@ -44,6 +73,6 @@ The out-of-network reply filter's changes are tests, not new eligibility predica
 
 No inspected source establishes a 50%-visible impression rule, optimal post length, mandatory topic exclusivity, universal link placement rule, or guaranteed recovery from a reach decline. Feed visibility is an editorial/layout preference. Use comparable post analytics to investigate performance.
 
-## Validation
+### Validation
 
 Validate frontmatter and local reference links in the installed directory. Check every pinned source-file path against the reviewed checkout and compare every table coefficient with both Rust parameter files. Forward-test ordinary drafting and reduced-reach interpretation using the edited skill. Run the existing weighted-length helper tests. Compare the maintained skill directory byte for byte after copying, excluding generated dependency directories, and disclose whether the maintained update is merged or proposed.
