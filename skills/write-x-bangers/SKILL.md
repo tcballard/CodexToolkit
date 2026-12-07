@@ -28,7 +28,7 @@ Choose the length that earns its space. Follow the current requested limit or su
 - For disagreement, name the precise position and earn the opinion. Do not manufacture an opponent.
 - For a thread, give each part a distinct job and make the opening useful on its own. Threads do not guarantee multiplied distribution.
 - For a quote post, add substance beyond the quoted text. For a reply, address the person directly.
-- Consider whether a screenshot, clip, artifact or link supplies evidence text cannot. Recommend media only when useful and available; never invent an attachment or add it for a supposed universal ranking bonus.
+- Consider whether a screenshot, clip, artifact or link supplies evidence text cannot. For a demo clip, say what changed and give the reader something specific to look for. Let the result determine where the clip ends. Recommend media only when it supplies evidence and is available.
 
 For batches, vary premises and endings and honour the requested mix. Compare the underlying observations, not just wording or project names; replace repeated premises with distinct material. Use recent supplied examples to avoid recycling a successful theme, without inventing unseen posting history.
 
@@ -44,7 +44,7 @@ Make the opening understandable to the intended audience, including unfamiliar r
 
 Keep earned enthusiasm, strong opinions, humour, self-deprecation and occasional rambling. Do not flatten a sharp observation into corporate caution. Remove fabricated controversy, deceptive curiosity gaps and unsupported certainty. Predicted negative feedback is not a reason to eliminate all disagreement.
 
-Give the reader a payoff: recognition, a useful artifact, a new perspective, or a decision worth discussing. Sharing and following can be natural consequences; do not force an interaction request into every post. End cleanly, with a question only when the author actually wants the answer. Use a call to action when it serves the stated purpose.
+Give the reader a payoff: recognition, a useful artifact, a new perspective, or a decision worth discussing. Sharing and following can be natural consequences; do not force an interaction request into every post. End cleanly, with a question only when the author actually wants the answer. Cut a request to reply, share or click if its only purpose is to collect the interaction. Keep a real question or a useful link where the reader needs it.
 
 Remove generic setup, repeated claims and promotional filler. Default to no hashtags; use one when it serves an actual convention. Use emojis when they fit the author's voice. Preserve facts and their certainty during rewrites, not unwanted hype or formulaic furniture.
 
