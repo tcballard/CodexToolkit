@@ -13,9 +13,21 @@
 
 ## Evidence status
 
+### 21 December 2026 review
+
+[11–18 December comparison](https://github.com/xai-org/x-algorithm/compare/0045f531483f4797cfba9f326aa1faec5931761d...706805eb64838b32149655d53aad106794f71122): four commits, 299 changed files. Reviewed through `706805eb64838b32149655d53aad106794f71122` (18 December, 05:32 UTC). Both defaults synced 17 December at 16:00:32 UTC. The [README](https://github.com/xai-org/x-algorithm/blob/706805eb64838b32149655d53aad106794f71122/README.md) is unchanged. This review covers published code, not live assignments or a complete safety audit.
+
+- **Both scorers:** quote `5 → 7`, post unexplored `0.015 → 0.02`, post video `0 → 25`, not interested `-55.72 → -61.8`. The prediction fields already existed. A higher predicted chance of someone quoting a post is distinct from the author choosing quote format. Give readers a specific finding they can discuss; do not solicit quotes or manufacture disagreement.
+- **VM Ranker only:** a new five-minute future-time prediction contributes relative to other candidates. It does not measure whether someone finishes this post. Keep short observations short and let longer explanations earn their space.
+- **Scope:** Home's cross-account seen filter, cross-platform served IDs and always-rescore switch default off. The carousel's new safety-label exclusion list defaults empty. SimClusters makes its existing 800-result cap configurable. Longer scoring histories, retrieval training, alternative debiasing artifacts, search visibility rules and checkpoint changes do not establish a writing rule.
+
+Sources: [Home defaults](https://github.com/xai-org/x-algorithm/blob/706805eb64838b32149655d53aad106794f71122/home-mixer/params/param.rs), [service defaults](https://github.com/xai-org/x-algorithm/blob/706805eb64838b32149655d53aad106794f71122/vm-ranker/params.rs), [shared arithmetic](https://github.com/xai-org/x-algorithm/blob/706805eb64838b32149655d53aad106794f71122/xai-value-model/scoring.rs), [service scoring](https://github.com/xai-org/x-algorithm/blob/706805eb64838b32149655d53aad106794f71122/vm-ranker/scoring/value_model.rs), [local scoring](https://github.com/xai-org/x-algorithm/blob/706805eb64838b32149655d53aad106794f71122/home-mixer/scorers/value_model.rs), [Home training](https://github.com/xai-org/x-algorithm/blob/706805eb64838b32149655d53aad106794f71122/phoenix/xrex/configs/xrecsys.py), [prediction scaling](https://github.com/xai-org/x-algorithm/blob/706805eb64838b32149655d53aad106794f71122/home-mixer/scorers/phoenix_scorer.rs), [request](https://github.com/xai-org/x-algorithm/blob/706805eb64838b32149655d53aad106794f71122/home-mixer/scorers/vm_ranker_request.rs), [action mapping](https://github.com/xai-org/x-algorithm/blob/706805eb64838b32149655d53aad106794f71122/home-mixer/side_effects/teacher_score_side_effect.rs), [media labels](https://github.com/xai-org/x-algorithm/blob/706805eb64838b32149655d53aad106794f71122/home-mixer/scorers/vm_ranker_engagement_labels.rs), [label collection](https://github.com/xai-org/x-algorithm/blob/706805eb64838b32149655d53aad106794f71122/home-mixer/scorers/vm_ranker.rs), [diagnostics](https://github.com/xai-org/x-algorithm/blob/706805eb64838b32149655d53aad106794f71122/home-mixer/util/heads_card.rs), [seen filter](https://github.com/xai-org/x-algorithm/blob/706805eb64838b32149655d53aad106794f71122/home-mixer/filters/previously_seen_posts_filter.rs), [carousel](https://github.com/xai-org/x-algorithm/blob/706805eb64838b32149655d53aad106794f71122/home-mixer/filters/video_carousel_filter.rs), [SimClusters](https://github.com/xai-org/x-algorithm/blob/706805eb64838b32149655d53aad106794f71122/home-mixer/sources/simclusters_source.rs).
+
+### 7 December baseline
+
 Baseline checked 7 December 2026. X’s then-latest published revision was `e19d150d054046b0df526ebd21ac50d818167626` on 5 December at 18:50 UTC. Both sets of defaults carry a 4 December 16:00:31 UTC sync stamp. The [source review](algorithm-review.md) records the four-commit comparison with the November baseline. These are public defaults. Individual requests can use overrides, and the source does not identify the cause of an account’s reach change.
 
-### 14 December incremental review
+### 14 December incremental review (historical)
 
 Compared the baseline `e19d150d054046b0df526ebd21ac50d818167626` (5 December) with `0045f531483f4797cfba9f326aa1faec5931761d` (11 December, 01:55:30 UTC): four commits, 297 changed files. The defaults now carry a 10 December 16:00:53 UTC sync stamp. The baseline review linked above remains historical; this addendum covers the subsequent interval. Published engagement coefficients, shared score arithmetic and the README explanation are unchanged.
 
@@ -23,7 +35,7 @@ Compared the baseline `e19d150d054046b0df526ebd21ac50d818167626` (5 December) wi
 
 Editorial implication: do not assume that an original, a quote of it and another post reusing its media will each gain an independent recommendation slot. Prefer a distinct observation with evidence that serves it; do not prescribe cosmetic edits, re-encoding or hash-evasion tricks. Useful quotation and media reuse remain legitimate. No universal posting interval or reach effect follows.
 
-**Other reviewed changes do not warrant a new copy formula.** The new critic score adjustment has `CriticWeight=0.0`; cached-critic and explicit-refresh rescoring switches default off. Home-only retrieval adds training/runtime optimisations while retaining its existing long-dwell label distinction. The organic/same-author-ad filter now defaults on, but removes matching ads, not organic posts. Video-carousel hide/backoff and embedding settings concern that separate surface. Duplicate-text enforcement rules change their event routing, not their match criteria. Safety-label caching/hydration, checkpoint serving, training kernels and ad features account for substantial infrastructure changes. This is a targeted editorial review, not an end-to-end safety or deployment audit.
+**Other reviewed changes do not warrant a new copy formula.** The new critic score adjustment has `CriticWeight=0.0`; cached-critic and explicit-refresh rescoring switches defaulted off in that snapshot. Home-only retrieval adds training/runtime optimisations while retaining its existing long-dwell label distinction. The organic/same-author-ad filter now defaults on, but removes matching ads, not organic posts. Video-carousel hide/backoff and embedding settings concern that separate surface. Duplicate-text enforcement rules change their event routing, not their match criteria. Safety-label caching/hydration, checkpoint serving, training kernels and ad features account for substantial infrastructure changes. This is a targeted editorial review, not an end-to-end safety or deployment audit.
 
 Primary sources at the new revision:
 
@@ -61,9 +73,11 @@ Use **VM Ranker** for the main service defaults. Home Mixer also computes local 
 | Share by DM | 5.0 | 5.0 |
 | Share by copied link | 20.0 | 20.0 |
 | Dwell | 0.05 | 0.05 |
-| Quote | 5.0 | 5.0 |
+| Quote | 7.0 | 7.0 |
 | Follow author | 4.0 | 4.0 |
-| Post unexplored | 0.015 | 0.015 |
+| Post unexplored | 0.02 | 0.02 |
+| Post video (`post_video`) | 25.0 | 25.0 |
+| Five-minute future time (centred seconds) | 0.000225 | 0.0 |
 | Post click | 0.274 | 0.274 |
 | Link open | 0.2 | 0.2 |
 | Video open | 0.0 | 0.0 |
@@ -71,13 +85,17 @@ Use **VM Ranker** for the main service defaults. Home Mixer also computes local 
 | Click dwell | 0.385 | 0.385 |
 | Video continuation after open | 0.005 | 0.0 |
 | Profile visit time after click | 0.01 | 0.0 |
-| Not interested | -55.72 | -55.72 |
+| Not interested | -61.8 | -61.8 |
 | Block author | -31.2 | -31.2 |
 | Mute author | -58.8 | -58.8 |
 | Report | -234.0 | -234.0 |
 | Not dwelled | -0.02 | -0.02 |
 
-Both consumers retain photo expansion `0.05`, quoted click `0.05`, profile click `0.0`, qualified video view `0.0`, and quoted qualified video view `0.0`. Shared scoring names `post_video` (replacing `react_with_video`) and includes `grok_analyze`; both weights default to zero in both consumers. Their existence does not justify soliciting Grok interactions or promising a video bonus. Bookmarks and show-more are action-taxonomy entries, not dedicated terms in this shared weighted formula.
+Both consumers retain photo expansion `0.05`, quoted click `0.05`, profile click `0.0`, qualified video view `0.0`, and quoted qualified video view `0.0`. `grok_analyze` remains zero in both. Do not solicit Grok interactions. Bookmarks and show-more are action-taxonomy entries, not dedicated terms in this shared weighted formula.
+
+**Video action versus attachment.** Shared scoring multiplies `post_video_score` by its weight, not a flag for attached media. The teacher mapping calls this action `ServerTweetPostVideo`. A missing prediction contributes zero to this term. Home also collects third-party watermark, static or near-static and resolution labels, including from pasted media sources. Label transport alone does not show a general feed penalty. Use a clip when motion demonstrates the result; a still can be clearer for a static comparison.
+
+**Future time versus dwell.** Home scales continuous output 4 by 300 seconds. When recomputing, VM Ranker subtracts the mean of finite predictions in the candidate batch and weights the difference by `0.000225`. Missing or non-finite values contribute zero. Cached scores can bypass recomputation. Local scoring sets this weight to zero. This is separate from per-post dwell and video continuation; five minutes is not a reading or clip target.
 
 For video continuation the service multiplies predicted video-open probability by predicted continuation seconds and by `0.005`. For profile visits it multiplies predicted profile-click probability by predicted visit seconds and by `0.01`. The standalone open/click terms for these two actions are zero. The separate user-video-continuation coefficient defaults to zero. The code checks for a video duration strictly over 30,000 ms before applying its completion modifier. That modifier defaults to zero in both scorers, so crossing 30 seconds earns no completion bonus under these defaults. The post-unexplored term now includes out-of-network candidates on the service. Local scoring restricts that term to in-network candidates.
 
@@ -121,7 +139,7 @@ Binary dwell, dwell-time and click-dwell are distinct. The training configuratio
 
 **Demotion and deduplication.** Negativity demotion remains default-off. Content deduplication now defaults on, as detailed in the 14 December addendum above; its request-local matching does not establish a general ban on reused media. Neither mechanism supports a general rule against external links or disagreement. The separate video-carousel scoring blend remains zero.
 
-**Diagnostics:** Under the Hood now has code for pipeline-stage traces and up to three largest absolute weighted-head contributions, each requiring at least a 10% absolute share. The trace page is feature-gated. New trace-frame delivery is additionally gated by `EnableUnderTheHoodFrame=false`. A new viewer-controlled Home trace setting requires both the setting and frame gates to be enabled; `EnableUnderTheHoodSetting` defaults to false. Teacher-score caching and distillation plumbing supply training data, not a new organic-post bonus. Cross-page/session diversity measurements are expanded; they are diagnostics, not new score weights. These explain particular request stages or score components when available; they do not establish causal reasons for total account reach. Aggregate label reports remain distinct. Do not assume access, treat absent labels as unrestricted distribution, or require a report for ordinary drafting.
+**Diagnostics:** Under the Hood can show pipeline traces. The service normally takes up to three contributions by absolute size with at least 10% absolute share. If none is positive, it can include the strongest positive term even below that threshold, displacing the third entry if necessary. It lists positives first, so the first item need not be the largest. An all-terms path also exists; Home's post card and exact-head switches default off. The trace page is feature-gated. New trace-frame delivery is additionally gated by `EnableUnderTheHoodFrame=false`. A new viewer-controlled Home trace setting requires both the setting and frame gates to be enabled; `EnableUnderTheHoodSetting` defaults to false. Teacher-score caching and distillation plumbing supply training data, not a new organic-post bonus. Cross-page/session diversity measurements are expanded; they are diagnostics, not new score weights. These explain particular request stages or score components when available; they do not establish causal reasons for total account reach. Aggregate label reports remain distinct. Do not assume access, treat absent labels as unrestricted distribution, or require a report for ordinary drafting.
 
 ## Editorial implications and public statements
 
