@@ -16,6 +16,18 @@ Treat organic comparisons as suggestive, not randomised causal tests. Keep unsuc
 
 When unexplained reach is the concern and the author can access [Under the Hood](https://x.com/i/jf/under_the_hood), include a user-provided report as optional context. Record its reporting period, generation time, label names and stated effects separately from post analytics. Distinguish the aggregate label report from newer feature-gated pipeline traces and score-head diagnostics. For a supplied trace, retain its request context, time, stage counts and available score contributions; do not generalise a single request to account-wide reach. Neither artifact is a causal explanation of total performance. A missing label does not prove unrestricted distribution. Do not assume access or require this report for ordinary drafting.
 
+## Review replies and early distribution
+
+Separate originals, quotes and replies. For a conversation review, use the root author to distinguish the author's own threads from other people's. Use the reply author and parent to distinguish these counts.
+
+- Count audience replies and unique participants in the author's threads separately from the author's own responses. Keep self-thread continuations separate from answers to other people.
+- For replies the author posts elsewhere, inspect the contribution and any responses it received. Report attributed profile visits or follows only when available. Keep unknown thread origins unclassified. Show how much of the conversation was observable.
+- Check the available outgoing sample for exact copies and reused pitches. Give a concrete example and distinguish legitimate repeated facts from interchangeable promotion. A text match alone cannot establish a platform label or enforcement.
+
+For early performance, compare similar originals at 15, 30, 60 and 120 minutes when snapshots exist. Record actual elapsed times and distinguish cumulative totals from interval gains. Never reconstruct missing snapshots from a later count or infer acceleration from one reading. Keep public views separate from Home impressions. These checkpoints are optional measurement windows. They imply no posting gap, guaranteed boost or requirement to be online. Use a consistent later window such as 24 hours for the outcome.
+
+For a weekly review, include any available Under the Hood label changes with the report dates. Do not diagnose suppression from a reach decline or assume a clean report when data is unavailable.
+
 ## Investigate a reach drop
 
 A reported decline is a valid concern, not yet a measured effect size or a diagnosis. First distinguish account totals from impressions per post, a typical post from the largest hit, and current partial-day readings from mature snapshots. Do not insert a user's private analytics or an unverified account diagnosis into the shared skill.
