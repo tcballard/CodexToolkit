@@ -13,7 +13,15 @@
 
 ## Evidence status
 
-### 21 December 2026 review
+### 23 December 2026 review
+
+Reviewed through [`7e15606a396122627075f34345461fa9090c8ac2`](https://github.com/xai-org/x-algorithm/commit/7e15606a396122627075f34345461fa9090c8ac2) at 01:34 UTC. Both published parameter sets carry a 22 December 16:00:30 UTC sync stamp. Existing engagement weights remain unchanged. See the [source review](algorithm-review.md#23-december-2026) for the evidence and scope. Publication does not establish live rollout.
+
+- In conversation replies, four account labels can hide replies from other viewers. Certain post labels can replace a reply with a notice. The rules take labels as inputs. They reveal no copy-count threshold, daily reply limit or safe volume. Check the actual parent before replying and avoid interchangeable pitches.
+- The updated spam threshold selects a classifier using thread context. It gives no reason to avoid useful conversations under large accounts. Keep conversation visibility separate from Home candidate deduplication and predicted reply scoring.
+- The six new in-network predictions have zero default weight. Passing a quoted post's share restriction to the outer post defaults off. The expanded video overlay check concerns safety. None supplies a new writing tactic.
+
+### 21 December 2026 review (historical)
 
 [11–18 December comparison](https://github.com/xai-org/x-algorithm/compare/0045f531483f4797cfba9f326aa1faec5931761d...706805eb64838b32149655d53aad106794f71122): four commits, 299 changed files. Reviewed through `706805eb64838b32149655d53aad106794f71122` (18 December, 05:32 UTC). Both defaults synced 17 December at 16:00:32 UTC. The [README](https://github.com/xai-org/x-algorithm/blob/706805eb64838b32149655d53aad106794f71122/README.md) is unchanged. This review covers published code, not live assignments or a complete safety audit.
 
@@ -106,7 +114,7 @@ Binary dwell, dwell-time and click-dwell are distinct. The training configuratio
 ## Selection, relationships and eligibility
 
 - **Source allocation:** default-on fair-share filtering applies to fresh requests with a scoring sequence unless the Phoenix ranker kill switch is active. Above the default 2,800-candidate budget, it allocates capacity proportionally by served-type group, with integer remainder allocation, preserving within-group order. This is not equal exposure for authors/topics.
-- **Mutual follows:** eligible mutual-follow original candidates receive an additive `15.0` on the base reply weight `5.0`; the condition excludes replies and reposts. This is not a 15× boost to replies. Mutual-follow dwell boost defaults to zero.
+- **Mutual follows:** eligible mutual-follow original candidates receive an additive `15.0` on the base reply weight `5.0`; the condition excludes replies and reposts. The resulting 20 weights the predicted chance that this viewer replies to the eligible post. A mutual replying does not award points to the author or boost that reply itself. Mutual-follow dwell boost defaults to zero.
 - **Out-of-network:** ordinary service factor `0.75`; topic requests resolve `0.5`. In-network reply/repost rescoring is enabled and also uses the effective factor. The special new-viewer branch has an age threshold of zero by default. These are context-dependent adjustments, not guarantees.
 - **Author diversity:** enabled service defaults apply `0.25 + 0.75 × 0.5^k` to successive same-author candidates in a score-ordered pool. The sequence starts `1, 0.625, 0.4375, 0.34375`. This is not a daily quota, posting timer or literal repeated halving.
 - **DPP:** selects an embedding-diverse subset and assigns zero to unselected ones. With the published defaults it retains selected scores. `DppGreedyOrder=false` can instead reassign selected scores to greedy order; `DppWindow=0` disables the sliding-history window and `VMRankerSendDppHistory=false` disables Home history transport. When enabled, the service history path considers recent served items up to ten minutes old. These optional paths do not establish a live repetition penalty, posting interval or need to change topics. Service defaults enable DPP but disable it for topic requests; absent resolved parameters still permit it when a DPP context exists. The history similarity coefficient is now `DppWindowSidLambda=0.5` and the half-distance is `2.5`. The history window is still zero and Home history transport is off, with a cap of 50 when enabled. None establishes a mandatory niche change or posting interval. Zero scores alone do not prove removal in every downstream route.
@@ -114,7 +122,7 @@ Binary dwell, dwell-time and click-dwell are distinct. The training configuratio
 - **Age and cold start:** general For You maximum remains 48 hours. Author cold-start gates retain original posts no older than two hours, at most 50,000 author followers and fewer than 200 Home impressions, plus arm/corpus and pool-position conditions. Thompson sampling uses favorites and Home views before score-based selection among sampled candidates. The cold-start selector also checks candidate language when it has usable viewer language data. A missing candidate language passes that check. Topic requests skip this lift. No 200-impression entitlement, universal post lifespan or six-month posting reward follows.
 - **Popular retrieval:** default-on; up to 500 unseen originals from a shared list initially drawn from most-followed active accounts. Generation considers the prior 24 hours, caps each author at five and uses age-adjusted views. Ordinary downstream scoring/filtering still applies.
 - **Zero-favorite source:** the default-off experiment identifies exclusive retrieval-source metadata, not all posts with zero current likes. One like is not a verified distribution unlock.
-- **New-viewer engagement filter:** `NewUserMinEngagementFilterUseRatio` changed to `true` and threshold to `0.004`, but the parent `EnableNewUserMinEngagementFilter` remains `false`. It tests out-of-network candidates for eligible new/resurrected viewers, not whether the author is new. Do not turn this into an engagement-rate target or distribution unlock.
+- **New-viewer engagement filter.** The parent switch remains off. If enabled, the viewer must meet an account-age condition and an optional scoring-history limit. The latter defaults to zero, disabling the length check. The former returning-viewer alternative is gone. The ratio threshold of 0.004 supplies no target for authors.
 - **Visibility:** blocked/muted relationships, seen/served history, subscription access, media exclusions, safety labels and conversation deduplication can remove otherwise high-scoring candidates. The new-viewer soft-NSFW filter is default-off and excludes topic requests. The standalone Brazil election filter was removed; separate legal-label rules still exist, so do not infer repeal of all restrictions.
 
 ## Experiments, safety and diagnostics
