@@ -1,0 +1,6 @@
+interface:
+  display_name: "Feature Map"
+  short_description: "Map user journeys to controls, code and repeatable checks"
+  default_prompt: "Use $feature-map to map the paths through this application and flag stale navigation instructions."
+policy:
+  allow_implicit_invocation: true

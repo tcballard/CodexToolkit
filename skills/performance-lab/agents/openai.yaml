@@ -1,0 +1,6 @@
+interface:
+  display_name: "Performance Lab"
+  short_description: "Benchmark one change against a repeatable baseline"
+  default_prompt: "Use $performance-lab to compare baseline and candidate performance on the same workload and verify correctness."
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Test the Tests"
+  short_description: "Check which real defects a passing suite would miss"
+  default_prompt: "Use $test-the-tests to measure which realistic regressions the current tests miss in a disposable copy."
+policy:
+  allow_implicit_invocation: true

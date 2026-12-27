@@ -1,0 +1,6 @@
+interface:
+  display_name: "Decision Log"
+  short_description: "Track material choices and deviations as work happens"
+  default_prompt: "Use $decision-log to record deviations from the agreed plan while completing the authorised work."
+policy:
+  allow_implicit_invocation: true
