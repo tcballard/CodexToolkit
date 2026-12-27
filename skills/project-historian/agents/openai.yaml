@@ -1,0 +1,6 @@
+interface:
+  display_name: "Project Historian"
+  short_description: "Reconstruct decisions and prepare a fresh-session handoff"
+  default_prompt: "Use $project-historian to trace how this project changed and prepare a short evidence-backed handoff."
+policy:
+  allow_implicit_invocation: true

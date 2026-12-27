@@ -1,0 +1,6 @@
+interface:
+  display_name: "Launch Director"
+  short_description: "Sequence related launches around evidence and capacity"
+  default_prompt: "Use $launch-director to sequence these launches and identify the first demonstration ready for validation."
+policy:
+  allow_implicit_invocation: true

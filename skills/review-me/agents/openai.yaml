@@ -1,0 +1,6 @@
+interface:
+  display_name: "Review Me"
+  short_description: "Check understanding through evidence-backed questions"
+  default_prompt: "Use $review-me to teach me this change and quiz me one question at a time before I sign off."
+policy:
+  allow_implicit_invocation: true

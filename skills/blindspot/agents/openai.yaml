@@ -1,0 +1,6 @@
+interface:
+  display_name: "Blindspot"
+  short_description: "Find the assumptions that could change a plan"
+  default_prompt: "Use $blindspot to identify the cheapest way to test the assumptions behind this plan."
+policy:
+  allow_implicit_invocation: true

@@ -2,11 +2,11 @@
 
 **A working set of sharp, evidence-led Skills for building and shipping with Codex.**
 
-[![Plugin version](https://img.shields.io/badge/plugin-v0.0.18-24292f?style=flat-square)](.codex-plugin/plugin.json)
-[![Skills](https://img.shields.io/badge/skills-22-cb5c35?style=flat-square)](skills)
+[![Plugin version](https://img.shields.io/badge/plugin-v0.0.19-24292f?style=flat-square)](.codex-plugin/plugin.json)
+[![Skills](https://img.shields.io/badge/skills-31-cb5c35?style=flat-square)](skills)
 [![License](https://img.shields.io/badge/license-Apache--2.0-2f6f67?style=flat-square)](LICENSE)
 
-@tcballard Codex Toolkit packages 22 focused workflows for product design, repository polish, community research, launch preparation, visual production, project orchestration, and macOS delivery. Each Skill owns a narrow job, verifies what it can, and hands specialist implementation to the right capability instead of hiding broad prompts behind polished names.
+@tcballard Codex Toolkit packages 31 focused workflows for product design, repository polish, community research, launch preparation, visual production, project orchestration, and macOS delivery. Each Skill owns a narrow job, verifies what it can, and hands specialist implementation to the right capability instead of hiding broad prompts behind polished names.
 
 ### Install
 
@@ -17,6 +17,26 @@ codex plugin marketplace add tcballard/CodexToolkit
 Open `/plugins` in Codex, select **@tcballard Codex Toolkit**, and install it. Start a new Codex session after installation, then invoke a Skill directly—for example, `$readme-front-door`, `$launch-pack`, or `$authored-macos-design`. See the official [Codex plugins guide](https://developers.openai.com/codex/plugins) for supported clients and setup.
 
 ## Included skills
+
+### Planning, verification and review
+
+Start with one question. Each skill works independently without a dashboard, network service or background process.
+
+| Skill | Example request |
+| --- | --- |
+| [`$blindspot`](skills/blindspot/SKILL.md) | Identify the cheapest way to test the assumptions behind this plan. |
+| [`$decision-log`](skills/decision-log/SKILL.md) | Record deviations from the agreed plan while completing the authorised work. |
+| [`$test-the-tests`](skills/test-the-tests/SKILL.md) | Measure which realistic regressions the current tests miss in a disposable copy. |
+| [`$feature-map`](skills/feature-map/SKILL.md) | Map the paths through this application and flag stale navigation instructions. |
+| [`$performance-lab`](skills/performance-lab/SKILL.md) | Compare baseline and candidate performance on the same workload and verify correctness. |
+| [`$project-historian`](skills/project-historian/SKILL.md) | Trace how this project changed and prepare a short evidence-backed handoff. |
+| [`$review-me`](skills/review-me/SKILL.md) | Teach me this change and quiz me one question at a time before I sign off. |
+| [`$portfolio-review`](skills/portfolio-review/SKILL.md) | Rank the projects in scope and identify one reversible way to free capacity. |
+| [`$launch-director`](skills/launch-director/SKILL.md) | Sequence these launches and identify the first demonstration ready for validation. |
+
+For a new device, start with `$blindspot`. Use `$decision-log` during implementation and `$test-the-tests` before relying on green checks. `$project-historian` reconstructs past decisions. `$launch-director` sequences projects, then `$launch-pack` prepares one release.
+
+See [review signals](docs/review-signals.md) for optional local summaries and [worked checks](docs/review-checks.md) for regression scenarios. Run `python3 -B -m unittest discover -s tests -p 'test_review*.py'` at the toolkit root.
 
 ### Be Ambitious
 
@@ -189,7 +209,7 @@ Invoke it directly with `$maintain-premonition-build-log` at session boundaries,
 
 ## Status
 
-`v0.0.18` adds Be Ambitious with Codex invocation metadata, upstream attribution and source provenance. The toolkit contains 22 skills.
+`v0.0.19` adds nine planning and review skills, bringing the toolkit to 31. The optional signal format is local and read-only. A separate consumer is needed for display.
 
 ## Principles
 
